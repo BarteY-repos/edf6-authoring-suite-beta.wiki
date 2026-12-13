@@ -6,7 +6,7 @@
 ## I want to...
 
 - **Install the editor and set up my folders for the first time** -> [01. Install and first start](01-Install-and-first-start#unpack-and-start-the-editor)
-- **Install Mod Platform 1.1.0 so I can test missions in the game** -> [01. Install and first start](01-Install-and-first-start#install-mod-platform-110-once)
+- **Install Mod Platform 1.2.0 so I can test missions in the game** -> [01. Install and first start](01-Install-and-first-start#install-mod-platform-120-once)
 - **Understand the buttons, panels, and modes in the editor** -> [02. The editor window in five minutes](02-The-editor-window-in-five-minutes)
 - **Build and play my first mission on a game map** -> [03. Your first mission in the game](03-Your-first-mission-in-the-game)
 - **Add enemy waves, routes, trigger areas, `Wait` steps, or edit a game mission** -> [04. Missions](04-Missions)
