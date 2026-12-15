@@ -34,6 +34,16 @@ In this chapter you learn how to open a game map, make an editable **Map Copy**,
 
 ---
 
+## Map weather and local lighting
+
+On an editable native map open **EDF6 → Weather Profiles...**. In **Map Environment** choose the weather used by your mission. Give the profile a name, edit it and click **Save and activate**. Save the scene and use **Build Map Copy...**. Check wind and clipping in the game.
+
+**Copy to Editor** creates a draft. Change sky (three tint values colour the existing sky picture), fog or lighting, name the profile and click **Save editor view**. Scenes using the same source MAC share this view within the project. **Use Map Environment** switches back and keeps saved local profiles. **Copy to Map** creates a draft too. Preview it and cancel to discard it, or use **Save and activate** and save the scene to change future builds.
+
+**View Light** works both on the toolbar and inside Weather Profiles. Headlight follows the camera. Full light illuminates the whole scene. Brightness and Fog apply immediately to the project, even if you cancel the weather dialog. For comparison choose **Light of the map** with **Fog** enabled. This locks brightness. Working lights stay out of exported maps.
+
+In caves, **Dig**, **Add Rock** and **Waves** change the connected surface under the brush. On a new cave set **Rock Waves** to 2.5 m for folded walls and a flat floor. Use **Rock: Carve** or **Rock: Fill** before sculpting. **Build Carved Cave...** creates a separate copy.
+
 ## Step 3: Sculpt the terrain (`Sculpt Terrain`)
 
 > [!NOTE]
@@ -85,11 +95,16 @@ In this chapter you learn how to open a game map, make an editable **Map Copy**,
    - Click **Reset** next to any edited parameter or texture to restore its original value.
 5. Click **Close** when done.
 
+To open the window for several selected objects, choose **EDF6 → Materials for Selection...**. To change only some objects of a model, select them and click **Variant for selection** (or **Variant for this object**) first: the edits then go to a private copy of the model. **Use original** puts an object back on the shared model. A variant keeps the collision of its model, so players and vehicles cannot walk through it.
+
 ![Materials window showing shader parameters and texture previews](images/05_materials_dialog.png)
 
 ---
 
 ## Step 6: Add models from other maps (`All maps`)
+
+> [!TIP]
+> Mark models you use often: select one in **All maps** and click **Toggle favorite**, then check **Favorites only** to see just those. The same works in **Terrain Materials of All Maps** and for units and dialogue lines in **ASSETS**. Favorites are shared by all your projects.
 
 1. Open the bottom **ASSETS** drawer and click **All maps**.
    You see searchable thumbnails of buildings, trees, street props, and scenery from across the game.
@@ -133,6 +148,12 @@ In this chapter you learn how to open a game map, make an editable **Map Copy**,
 8. Open **Terrain Tools > Paint Vegetation...**, select **Own tree: <Name>** (or **Erase own trees**), and paint it onto your terrain, then rebuild via **Build Map Copy...**.
 
 ---
+
+## Export and import terrain heights (`Terrain Tools > Export / Import Heights...`)
+
+**Terrain Tools > Export Heights...** saves the heights of the terrain as an EXR file (in metres) or an R16 file for World Machine, Gaea, Blender or an image editor. An R16 file has no size or height range inside, so keep the `.json` file written next to it.
+
+**Terrain Tools > Import Heights...** loads the edited file. It must have the size it was exported with. Only ground that differs from the current terrain moves, and `Ctrl+Z` undoes it. Then build the Map Copy as usual. Caves have a floor and a ceiling, so heights cannot be exported or imported there.
 
 ## Step 8: Build the Map Copy
 

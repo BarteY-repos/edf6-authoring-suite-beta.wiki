@@ -1,3 +1,5 @@
+> **Project compatibility.** Treat Beta 0.8 and Beta 0.9 projects as incompatible. Start a new project in 0.9. Keep your 0.8 projects and edit them with 0.8. Migration is unsupported.
+
 **EDF6 Authoring Suite** lets you build maps and missions for **EARTH DEFENSE FORCE 6** without writing code. You work inside a visual 3D editor built on Godot, and test your work safely in the game through **EDF6 Mod Platform**.
 
 > [!IMPORTANT]
@@ -6,7 +8,7 @@
 ## I want to...
 
 - **Install the editor and set up my folders for the first time** -> [01. Install and first start](01-Install-and-first-start#unpack-and-start-the-editor)
-- **Install Mod Platform 1.2.1 so I can test missions in the game** -> [01. Install and first start](01-Install-and-first-start#install-mod-platform-121-once)
+- **Install Mod Platform 1.2.3 so I can test missions in the game** -> [01. Install and first start](01-Install-and-first-start#install-mod-platform-123-once)
 - **Understand the buttons, panels, and modes in the editor** -> [02. The editor window in five minutes](02-The-editor-window-in-five-minutes)
 - **Build and play my first mission on a game map** -> [03. Your first mission in the game](03-Your-first-mission-in-the-game)
 - **Add enemy waves, routes, trigger areas, `Wait` steps, or edit a game mission** -> [04. Missions](04-Missions)

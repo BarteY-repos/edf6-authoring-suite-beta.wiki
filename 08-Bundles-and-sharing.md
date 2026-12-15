@@ -55,7 +55,7 @@ A pack uses the limits of the base campaign until you change them. To set your o
 - The strongest base-game weapon that drops is level 95, and only a few are above 92. If the lowest level is above 95, no weapon drops and the window warns you.
 - The armor limit counts armor boxes, and the game shows armor points. Armor points are 200 + 0.56 per box for Ranger and Air Raider, 150 + 0.35 for Wing Diver, 250 + 0.595 for Fencer. A limit of 500 shows as 480, 325 and 547.
 - A pack with its own limits shows **[own limits]** in the Bundle tree.
-- Every player needs **Mod Platform 1.2.1**. An older version ignores these limits and the pack plays with the campaign's.
+- Every player needs **Mod Platform 1.2.1** or newer. An older version ignores these limits and the pack plays with the campaign's.
 - The limits cannot be used together with a donor `CONFIG.SGO`. Saving limits removes the donor from the pack.
 
 ### Add, open, refresh, and reorder missions
@@ -64,6 +64,7 @@ A pack uses the limits of the base campaign until you change them. To set your o
 - **Add another pack**: click **+ Logical Pack**.
 - **Open a mission from the Bundle**: select it in the Bundle tree and click **Open Selected Mission Scene**.
 - **Sync title or changes**: after editing and saving a mission scene (`Ctrl+S`), select it in the Bundle tree and click **Refresh Selected Mission from Scene**.
+- **Drag and drop**: drag a mission in the Bundle tree to change its place, also into another pack. `Ctrl+Z` undoes it.
 - **Reorder or transfer**: expand **Pack Order and Mission Transfer** to use **Mission Up**, **Mission Down**, **Pack Up**, **Pack Down**, or choose a destination pack and click **Move Selected Mission to Pack**.
 - **Remove**: select an item and click **Remove Selected** (this only removes the link from the Bundle; it does not delete your `.tscn` scene files).
 
@@ -98,9 +99,28 @@ Every **Map Copy** or custom map used by a mission in your Bundle must be regist
 
 ---
 
+## Bundle tools
+
+- **EDF6 → Campaign...** shows every pack with its missions, maps and weather, descriptions, pictures and what is still missing (**To do**). Drag missions to reorder them, also between packs; `Ctrl+Z` undoes it.
+- **EDF6 → Check Bundle...** reads the missions and files and lists the Mod Platform version the Bundle needs, missing files with the chain that needs them, and conflicts.
+- **EDF6 → Files of the Bundle...** shows **What each mission uses**: the mission, its map or units, and the files they need. Maps and unit files are followed; models, archives and textures are listed but not read. Missing files are marked **MISSING**. The **Not used** tab is described below.
+- **EDF6 → Build Several...** builds the checked packs and missions, each into its own folder with its own result. Choose **Folder for the builds** and click **Build checked...**. It does not build maps.
+- **EDF6 → Plugins of the Bundle...** adds plugin DLLs (**Add DLL...**) and takes them out (**Take out of the Bundle**). See below.
+
+### Plugins in a Bundle
+
+A plugin DLL goes into `<Bundle>\plugins` and is recorded with its SHA-256. Mod Platform loads it for every player of the Bundle.
+
+> [!WARNING]
+> A plugin runs in the whole game, not only in the missions of your Bundle. A plugin that fails to load stops the game from starting. Add only DLLs you trust and have tested. The editor only reads the DLL, it never runs it. A Bundle takes up to 64 plugins.
+
+### Removing unused maps
+
+Save mission scenes and refresh the asset index. After removing the last mission using a map, open **EDF6 → Files of the Bundle... → Not used**. Check the map and click **Take checked out of the Bundle**. This removes its entries from the Bundle and updates the map list. The files remain on disk. Undo restores the map and a second Undo restores the mission. Publish to an empty folder and check the map files in **shared**. Timing depends on disk speed and cached hashes.
+
 ## Share your Bundle with other players
 
-Players who want to play your Bundle need **EDF6 Mod Platform 1.2.1** installed in their **EARTH DEFENSE FORCE 6** folder (see [01. Install and first start](01-Install-and-first-start#install-mod-platform-121-once)).
+Players who want to play your Bundle need **EDF6 Mod Platform 1.2.3** installed in their **EARTH DEFENSE FORCE 6** folder (see [01. Install and first start](01-Install-and-first-start#install-mod-platform-123-once)).
 
 1. Zip the published folder `<project>\output\MissionBundles\<bundle_id>\` (keep the `<bundle_id>` folder with `bundle.json` inside it).
 2. Players extract `<bundle_id>` into `<EDF6 game folder>\Mods\MissionBundles\<bundle_id>\` while the game is closed.

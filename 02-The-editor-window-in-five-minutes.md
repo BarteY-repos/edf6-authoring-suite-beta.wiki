@@ -9,8 +9,11 @@ At the top-left, next to **Scene** and **Project**, you find the **EDF6** menu. 
 - **Bundles**: **Open Bundle...**, **New Bundle...**, **Save Bundle**
 - **Maps**: **New Map...**, **Open Game Map...**, **Open Native Map (.MAC)...**
 - **Missions**: **Open Game Mission...**, **New or Open Mission...**, **Import MISSION.AC...**, **Open MISSION.AC Source**
+- **Mission tools**: **Event Templates...**, **Story Subtitles...**, **Weather Change...**, **Mission Picture from 3D View...**, **Sounds of the Game...** (see [04. Missions](04-Missions#more-mission-tools))
+- **Bundle tools**: **Campaign...**, **Check Bundle...**, **Files of the Bundle...**, **Plugins of the Bundle...**, **Build Several...** (see [08. Bundles and sharing](08-Bundles-and-sharing#bundle-tools))
+- **Selection**: **Weather Profiles...**, **Materials for Selection...**, **Find in Project...**, **Batch edit selection...**
 - **Search and tools**: **Search and Find References**, **Start Page...**, **Refresh Asset Index**, **Shared Folders...**, **Project Output Folder...**, **Open Tool Log**, **EDF6 Settings...**
-- **Safety and layout**: **Recovery** (**Snapshot Now**, **Export Recovery Copy...**, **Clear Recovery**), **Project Compatibility** (**Check Project Compatibility**, **Upgrade Legacy Project**), **Toggle Developer UI**, **Reset Studio Layout**
+- **Safety and layout**: **Recovery** (**Snapshot Now**, **Mission history...**, **Export Recovery Copy...**, **Clear Recovery**), **Project Compatibility** (**Check Project Compatibility**, **Upgrade Legacy Project**), **Toggle Developer UI**, **Reset Studio Layout**
 
 > [!TIP]
 > If you accidentally close or move a panel and want the default arrangement back, click **EDF6 > Reset Studio Layout**.

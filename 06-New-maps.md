@@ -37,6 +37,7 @@ Once the map opens, every tool from [05. Editing a copy of a game map](05-Editin
 - Use **Paint Terrain** (and **Add Material...** / **Add PNG/TGA Material...**) to paint roads, rocks, grass, or custom textures.
 - Open **ASSETS > All maps** to place buildings, trees, streetlights, and props, or click **Add Surroundings** if you want to add horizon scenery later.
 - Use **Terrain Tools > Set Vegetation...**, **Terrain Tools > Own Tree...**, and **Terrain Tools > Paint Vegetation...** to adjust plants, grass atlases, or trees. (Current **New Map** and **Set Vegetation...** also copy tree stump collisions.)
+- To put a single own tree at an exact spot, open **Terrain Tools > Paint Vegetation...**, choose the species, enter **X** and **Z** and click **Place one**. The height follows the terrain. A spot that is already taken is refused instead of moving another tree.
 
 > [!IMPORTANT]
 > After you finish sculpting, painting, or placing buildings, always click **Build Map Copy...** (with a new `IG_*` name) so your changes, collision, and **NAV** are packaged into a playable map copy.

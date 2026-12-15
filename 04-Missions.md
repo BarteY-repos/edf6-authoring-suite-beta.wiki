@@ -129,6 +129,61 @@ You can open an existing **EARTH DEFENSE FORCE 6** mission without modifying the
 If you have a folder of custom unit assets (`object/`, `model/`), open **ASSETS** -> **Mission resources** -> **Objects** and click **Import Native Package...** to register it in your active Bundle. Click **Check Dependencies** to verify all referenced files are present before publishing.
 
 
+## Story subtitles in a generated mission
+
+Select an event in the scene tree and choose **EDF6 → Story Subtitles...**. Choose a new black or white window, enter the text and a duration from 0.01 to 3600 seconds, then click **Add to event**. To add another line, select the event again and choose **Append to** with that window’s name. Select a Subtitle action and reopen the same command to edit it.
+
+In the game the window shows one line at a time, in order, each under the one before. A line with several rows (press `Enter` in the text) shows all its rows at once. The next line comes after the duration of the one before it, and the window closes by itself after the duration of the last line. To show two rows one after the other, make them two lines.
+
+Save the scene before building or publishing. The compiler writes one **AddText_Direct** for every row. All languages share the text. Existing keyed lines keep **AddText**. This command adds no recording or VOICETABLE entry. Keep a backup before editing. Saving in an older editor can lose the direct-line flag.
+
+## More mission tools
+
+### See the units as they look in the game
+
+When the game folder is set, **Mission 3D** shows enemies, allies and vehicles with their game models instead of plain markers. A unit whose model cannot be read stays a marker; the status line says why.
+
+### Analyze a mission (`Analyze mission`)
+
+In **Events** mode click **Analyze mission** on the **EVENTS** toolbar. The window lists the declared enemy groups and their counts, the events with their conditions, and the generators. Double-click a row to select its source in the scene; from an action you can go on with **Search and Find References**. It works on generated missions and on imported game missions, not in **Expert Source**.
+
+### Edit several groups or events at once (`Batch edit selection...`)
+
+In a generated mission select two or more enemy groups, or two or more events, and choose **EDF6 → Batch edit selection...**.
+
+- For enemy groups: **Set count per group**, **Active: on** or **Active: off**.
+- For events: **Invocation: once**, **repeat** or **nth** (with **Threshold for nth**).
+
+**Apply in one undo step** changes all of them; one `Ctrl+Z` takes it all back.
+
+### Event templates (`Event Templates...`)
+
+Select events, units, routes and areas in a generated mission and choose **EDF6 → Event Templates...**. Enter a **Name** and a **Description** and click **Save selection as template**. Later, select a template and click **Insert** to put a copy into the open mission; each copy gets its own IDs. The list also has 12 ready mechanics from the game's missions with short hints, such as a radio sequence. References to objects outside the template stay as they are, so run **Preflight** after inserting. Templates are shared by all your projects. **Delete** removes a template; `Ctrl+Z` undoes an insert.
+
+### Change the weather during a mission (`Weather Change...`)
+
+Select the event that should change the weather and choose **EDF6 → Weather Change...**. Choose rain, dust or snow, set the values and click **Add to event**. **Show values used by the game's missions** lists 11 examples from the game; **match** marks those made for the same kind of map and starting weather. To edit an existing weather action, select it and open the same command. The effect works on every map; the map keeps the weather the mission starts with.
+
+### Mission picture from the 3D view (`Mission Picture from 3D View...`)
+
+Save the mission first. Choose **EDF6 → Mission Picture from 3D View...**, move the camera in the 3D view until the picture looks right, and click **Save picture**. Turn **Show units and mission guides** off for a clean picture. The editor saves a 440 x 220 DXT1 picture next to the scene, and **Publish** puts it into the Bundle, where players see it in the mission list.
+
+### Listen to the game's sounds (`Sounds of the Game...`)
+
+Choose **EDF6 → Sounds of the Game...**. The **Voices**, **Music**, **Effects for PlaySe** and **All effects (listen only)** lists come straight from the game's sound banks (read only). Search by name, text or bank, and use **Play** and **Stop**. Select an action in the mission and click **Use in the Selected Action** to put the name into it; `Ctrl+Z` takes it back. **Play** also appears next to sound actions in **Inspector** and in **ASSETS > Mission resources > Dialogue and Voice** / **BGM and SE**.
+
+- The list shows the first entries only; type to narrow it.
+- In **Dialogue and Voice** you can search by a phrase of the caption. Selecting a line shows its captions in the game languages next to each other and the first place in a game script that uses it, with the line number.
+- Volume, pitch and distance of an effect preset are not played in the editor.
+
+### Find anything in the project (`Find in Project...`)
+
+Choose **EDF6 → Find in Project...**, type an ID, a text or a file path and press `Enter`. It searches every mission, script and Bundle file as last saved. Double-click a result to open the mission and select the object.
+
+### Go back to an earlier version of a mission (`Mission history...`)
+
+**EDF6 → Recovery → Snapshot Now** saves a version of the open mission. **EDF6 → Recovery → Mission history...** lists those versions; **Restore as new scene** opens the chosen one as a separate scene in `res://restored_missions/` and leaves your current work as it is. Linked files, such as maps, are not part of a version.
+
 ## Next step
 
 Learn how to modify an existing game map in [05. Editing a copy of a game map](05-Editing-a-copy-of-a-game-map).
